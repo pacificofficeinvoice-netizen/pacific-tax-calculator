@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Pacific Tax Fee Calculator | 2026 Official Rules – No 1099‑NEC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 30px 20px;
+            color: #1e2a3e;
+        }
+
+        .calculator-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .brand-header {
+            background: #0a2b3e;
+            padding: 1.4rem 2rem;
+            border-bottom: 4px solid #c7a23b;
+        }
+
+        .brand-header h1 {
+            color: white;
+            font-weight: 600;
+            font-size: 1.7rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .brand-header h1 span {
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.3rem 0.9rem;
+            border-radius: 60px;
+        }
+
+        .subhead {
+            color: #cddce9;
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+
+        .fee-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 28px 32px 32px 32px;
+        }
+
+        .inputs-panel {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .summary-panel {
+            flex: 1.2;
+            min-width: 280px;
+            background: #f9fbfd;
+            border-radius: 24px;
+            padding: 1.4rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 0 0 1px #e9edf2;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0f3b4f;
+            border-left: 5px solid #c7a23b;
+            padding-left: 14px;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #2c5a6e;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #c7a23b;
+            box-shadow: 0 0 0 2px rgba(199,162,59,0.2);
+        }
+
+        .inline-check {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .inline-check label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            text-transform: none;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 6px 14px;
+            border-radius: 32px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .fee-badge {
+            background: #fef9e6;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            color: #8f6f2c;
+            margin-top: 12px;
+        }
+
+        .total-box {
+            background: #0f3b4f;
+            border-radius: 24px;
+            padding: 1.2rem;
+            text-align: center;
+            color: white;
+            margin-top: 8px;
+        }
+
+        .total-amount {
+            font-size: 2.7rem;
+            font-weight: 800;
+            color: #f5d742;
+            margin: 8px 0;
+        }
+
+        .breakdown-list {
+            margin: 20px 0 10px;
+            font-size: 0.8rem;
+            border-top: 1px solid #e2edf2;
+            padding-top: 12px;
+        }
+
+        .break-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .error-msg {
+            background: #fff0f0;
+            color: #b00020;
+            border-radius: 16px;
+            padding: 10px;
+            font-size: 0.75rem;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .footnote {
+            font-size: 0.7rem;
+            color: #5a6e7c;
+            text-align: center;
+            padding: 1rem 2rem 1.5rem;
+            border-top: 1px solid #e9edf2;
+        }
+    </style>
+</head>
+<body>
+<div class="calculator-container">
+    <div class="brand-header">
+        <h1>PACIFIC MULTI-SERVICES <span>2026 Official Fee Calculator</span></h1>
+        <div class="subhead">No 1099‑NEC fees — per updated rule guide | Instant, transparent pricing</div>
+    </div>
+
+    <div class="fee-grid">
+        <!-- INPUT PANEL -->
+        <div class="inputs-panel">
+            <div class="section-card">
+                <div class="section-title">📋 CLIENT PROFILE</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Filing Status</label>
+                        <select id="filingStatus">
+                            <option value="Single">Single</option>
+                            <option value="MFJ">Married Filing Jointly</option>
+                            <option value="MFS">Married Filing Separately (+$10)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>2026 Taxable Income ($)</label>
+                        <input type="number" id="income" value="45000" step="1000">
+                    </div>
+                </div>
+                <div class="inline-check">
+                    <label><input type="checkbox" id="ssaOnly"> ✅ SSA‑only return (flat rate, no MFS surcharge)</label>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>👥 Number of Dependents</label>
+                        <input type="number" id="dependents" value="0" min="0" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">🏠 RENTAL PROPERTIES (Schedule E)</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Rental houses count</label>
+                        <input type="number" id="rentalHouses" value="0" min="0" step="1">
+                    </div>
+                </div>
+                <div class="fee-badge">Single/MFS: 1st $100, extra $50 each | MFJ: 1st $120, extra $50 each</div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">📄 SELF‑EMPLOYMENT & BUSINESS INCOME</div>
+                <div class="form-row">
+                    <div class="form-group"><label># of Schedule C</label><input type="number" id="scheduleCCount" value="0" min="0" step="1"></div>
+                    <div class="form-group"><label># of 1099‑K</label><input type="number" id="kCount" value="0" min="0" step="1"></div>
+                </div>
+                <div class="fee-badge">Schedule C +$50 each | 1099‑K +$10 each (no 1099‑NEC fee)</div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">➕ ADDITIONAL INCOME FORMS</div>
+                <div id="incomeFormsGroup" class="checkbox-group"></div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">🎓 DEDUCTIONS AND CREDITS</div>
+                <div id="deductionsGroup" class="checkbox-group"></div>
+            </div>
+        </div>
+
+        <!-- SUMMARY PANEL -->
+        <div class="summary-panel">
+            <div style="font-weight:700; font-size:1.2rem;">💰 Fee Summary</div>
+            <div id="breakdownArea" class="breakdown-list"></div>
+            <div class="total-box">
+                <div style="font-size:0.8rem;">TOTAL PREPARATION FEE</div>
+                <div class="total-amount" id="totalFee">$0.00</div>
+            </div>
+            <div id="errorMessage" class="error-msg" style="display:none;"></div>
+        </div>
+    </div>
+    <div class="footnote">
+        <strong>2026 Official Rule Guide (no 1099‑NEC):</strong> Base income tiers + MFS surcharge +$30/dependent + Schedule E per house + Schedule C $50, 1099‑K $10 + add‑on forms/deductions. SSA‑only flat rates override income and skip MFS surcharge.
+    </div>
+</div>
+
+<script>
+    // ==============================
+    // 1. PRICING CONFIGURATION (no 1099‑NEC)
+    // ==============================
+    const PRICING = {
+        singleTiers: [
+            { max: 10000, fee: 40 },
+            { max: 20000, fee: 50 },
+            { max: 40000, fee: 50 },
+            { max: 50000, fee: 60 },
+            { max: 100000, fee: 70 },
+            { max: Infinity, fee: 80 }
+        ],
+        mfjTiers: [
+            { max: 20000, fee: 60 },
+            { max: 40000, fee: 70 },
+            { max: 90000, fee: 80 },
+            { max: 100000, fee: 90 },
+            { max: Infinity, fee: 100 }
+        ],
+        ssaFlat: { Single: 60, MFJ: 80, MFS: 60 },
+        dependentFee: 30,
+        rental: {
+            Single: { first: 100, additional: 50 },
+            MFJ:    { first: 120, additional: 50 },
+            MFS:    { first: 100, additional: 50 }
+        },
+        perScheduleC: 50,
+        per1099k: 10,
+        mfsSurcharge: 10,
+        incomeForms: [
+            { id: "unemployment", label: "Unemployment (1099-G)", fee: 20 },
+            { id: "form1099R", label: "1099-R (Pension/IRA)", fee: 15 },
+            { id: "form1099INT", label: "1099-INT (Interest)", fee: 10 },
+            { id: "form1099DIV", label: "1099-DIV (Dividends)", fee: 10 },
+            { id: "form1099B", label: "1099-B (Stock Sales)", fee: 25 },
+            { id: "w2g", label: "W-2G Gambling Winnings", fee: 30 },
+            { id: "backReturn", label: "Back Return / Amended", fee: 25 }
+        ],
+        deductions: [
+            { id: "tuition1098T", label: "Tuition (1098-T)", fee: 15 },
+            { id: "studentLoan", label: "Student Loan Interest", fee: 10 },
+            { id: "tradIRA", label: "Traditional IRA Contribution", fee: 15 },
+            { id: "energyCredit", label: "Residential Energy Credit", fee: 20 },
+            { id: "childCare", label: "Child Care Credit (Form 2441)", fee: 25 },
+            { id: "retireContrib", label: "Retirement Contributions (Other)", fee: 15 },
+            { id: "mortgageInterest", label: "Mortgage Interest", fee: 10 },
+            { id: "propertyTaxes", label: "Property Taxes (Schedule A)", fee: 15 }
+        ]
+    };
+
+    // ==============================
+    // 2. PURE BUSINESS LOGIC (no NEC)
+    // ==============================
+    function getBaseFee(filingStatus, income, ssaOnly) {
+        if (ssaOnly) return PRICING.ssaFlat[filingStatus] || 60;
+        const tiers = (filingStatus === "MFJ") ? PRICING.mfjTiers : PRICING.singleTiers;
+        for (const tier of tiers) {
+            if (income <= tier.max) return tier.fee;
+        }
+        return 100;
+    }
+
+    function getRentalFee(filingStatus, houseCount) {
+        if (houseCount <= 0) return 0;
+        const rates = PRICING.rental[filingStatus];
+        if (!rates) return 0;
+        if (houseCount === 1) return rates.first;
+        return rates.first + (houseCount - 1) * rates.additional;
+    }
+
+    function calculateFee(clientData) {
+        // Base
+        let base = getBaseFee(clientData.filingStatus, clientData.income, clientData.ssaOnly);
+        
+        // MFS surcharge (not applied if SSA-only)
+        let mfsExtra = (clientData.filingStatus === "MFS" && !clientData.ssaOnly) ? PRICING.mfsSurcharge : 0;
+        
+        // Dependents
+        let dependentsFee = clientData.dependents * PRICING.dependentFee;
+        
+        // Rental
+        let rentalFee = getRentalFee(clientData.filingStatus, clientData.rentalHouses);
+        
+        // Self-employment (no NEC)
+        let scheduleCFee = clientData.scheduleCCount * PRICING.perScheduleC;
+        let kFee = clientData.kCount * PRICING.per1099k;
+        
+        // Additional income forms
+        let incomeFormsTotal = 0;
+        let incomeFormDetails = [];
+        PRICING.incomeForms.forEach(form => {
+            if (clientData.selectedIncomeForms.has(form.id)) {
+                incomeFormsTotal += form.fee;
+                incomeFormDetails.push({ label: form.label, fee: form.fee });
+            }
+        });
+        
+        // Deductions and credits
+        let deductionsTotal = 0;
+        let deductionDetails = [];
+        PRICING.deductions.forEach(ded => {
+            if (clientData.selectedDeductions.has(ded.id)) {
+                deductionsTotal += ded.fee;
+                deductionDetails.push({ label: ded.label, fee: ded.fee });
+            }
+        });
+        
+        const total = base + mfsExtra + dependentsFee + rentalFee + scheduleCFee + kFee + incomeFormsTotal + deductionsTotal;
+        
+        return {
+            total,
+            breakdown: {
+                base,
+                mfsExtra,
+                dependentsFee,
+                rentalFee,
+                scheduleCFee,
+                kFee,
+                incomeFormDetails,
+                deductionDetails
+            }
+        };
+    }
+
+    // ==============================
+    // 3. VALIDATION
+    // ==============================
+    function validateClientData(clientData) {
+        const errors = [];
+        if (clientData.income < 0) errors.push("Income cannot be negative.");
+        if (clientData.dependents < 0) errors.push("Dependents cannot be negative.");
+        if (clientData.rentalHouses < 0) errors.push("Rental houses cannot be negative.");
+        if (clientData.scheduleCCount < 0) errors.push("Schedule C count cannot be negative.");
+        if (clientData.kCount < 0) errors.push("1099-K count cannot be negative.");
+        return errors;
+    }
+
+    // ==============================
+    // 4. UI RENDERING
+    // ==============================
+    function renderUI(state, errorMessages) {
+        const result = calculateFee(state);
+        document.getElementById('totalFee').innerText = `$${result.total.toFixed(2)}`;
+        
+        const b = result.breakdown;
+        let html = `<div class="break-item"><strong>Base preparation fee</strong><span>$${b.base.toFixed(2)}</span></div>`;
+        if (b.mfsExtra > 0) html += `<div class="break-item"><span>MFS complexity surcharge</span><span>+$${b.mfsExtra.toFixed(2)}</span></div>`;
+        if (state.dependents > 0) html += `<div class="break-item"><span>Dependents (${state.dependents} × $30)</span><span>+$${b.dependentsFee.toFixed(2)}</span></div>`;
+        if (state.rentalHouses > 0) html += `<div class="break-item"><span>Schedule E (${state.rentalHouses} house(s))</span><span>+$${b.rentalFee.toFixed(2)}</span></div>`;
+        if (state.scheduleCCount > 0) html += `<div class="break-item"><span>Schedule C (${state.scheduleCCount})</span><span>+$${b.scheduleCFee.toFixed(2)}</span></div>`;
+        if (state.kCount > 0) html += `<div class="break-item"><span>1099‑K (${state.kCount})</span><span>+$${b.kFee.toFixed(2)}</span></div>`;
+        
+        if (b.incomeFormDetails.length) {
+            html += `<div style="margin-top:8px; font-weight:600;">➕ Additional income forms</div>`;
+            b.incomeFormDetails.forEach(d => { html += `<div class="break-item"><span>${d.label}</span><span>+$${d.fee.toFixed(2)}</span></div>`; });
+        }
+        if (b.deductionDetails.length) {
+            html += `<div style="margin-top:8px; font-weight:600;">📌 Deductions & credits</div>`;
+            b.deductionDetails.forEach(d => { html += `<div class="break-item"><span>${d.label}</span><span>+$${d.fee.toFixed(2)}</span></div>`; });
+        }
+        
+        html += `<div style="border-top:2px dashed #cddae9; margin:12px 0 6px;"></div>
+                 <div class="break-item" style="font-weight:800;"><span>TOTAL FEE</span><span>$${result.total.toFixed(2)}</span></div>`;
+        document.getElementById('breakdownArea').innerHTML = html;
+        
+        const errorDiv = document.getElementById('errorMessage');
+        if (errorMessages.length > 0) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = errorMessages.join(' · ');
+        } else {
+            errorDiv.style.display = 'none';
+        }
+    }
+
+    // ==============================
+    // 5. STATE MANAGEMENT
+    // ==============================
+    let appState = {
+        filingStatus: "Single",
+        income: 45000,
+        ssaOnly: false,
+        dependents: 0,
+        rentalHouses: 0,
+        scheduleCCount: 0,
+        kCount: 0,
+        selectedIncomeForms: new Set(),
+        selectedDeductions: new Set()
+    };
+
+    function syncStateFromDOM() {
+        appState.filingStatus = document.getElementById('filingStatus').value;
+        let incomeVal = parseFloat(document.getElementById('income').value);
+        appState.income = isNaN(incomeVal) ? 0 : incomeVal;
+        appState.ssaOnly = document.getElementById('ssaOnly').checked;
+        appState.dependents = parseInt(document.getElementById('dependents').value, 10) || 0;
+        appState.rentalHouses = parseInt(document.getElementById('rentalHouses').value, 10) || 0;
+        appState.scheduleCCount = parseInt(document.getElementById('scheduleCCount').value, 10) || 0;
+        appState.kCount = parseInt(document.getElementById('kCount').value, 10) || 0;
+        
+        const incomeCheckboxes = document.querySelectorAll('#incomeFormsGroup input');
+        appState.selectedIncomeForms.clear();
+        incomeCheckboxes.forEach(cb => { if (cb.checked) appState.selectedIncomeForms.add(cb.value); });
+        
+        const deductionCheckboxes = document.querySelectorAll('#deductionsGroup input');
+        appState.selectedDeductions.clear();
+        deductionCheckboxes.forEach(cb => { if (cb.checked) appState.selectedDeductions.add(cb.value); });
+    }
+
+    function updateAndRender() {
+        syncStateFromDOM();
+        const errors = validateClientData(appState);
+        renderUI(appState, errors);
+    }
+
+    // ==============================
+    // 6. DYNAMIC CHECKBOX BUILDERS
+    // ==============================
+    function buildCheckboxGroup(containerId, items, stateSet) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        items.forEach(item => {
+            const label = document.createElement('label');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.value = item.id;
+            cb.checked = stateSet.has(item.id);
+            cb.addEventListener('change', updateAndRender);
+            const span = document.createElement('span');
+            span.innerHTML = `${item.label} <strong style="color:#8f6f2c;">+$${item.fee}</strong>`;
+            label.appendChild(cb);
+            label.appendChild(span);
+            container.appendChild(label);
+        });
+    }
+
+    function initCheckboxes() {
+        buildCheckboxGroup('incomeFormsGroup', PRICING.incomeForms, appState.selectedIncomeForms);
+        buildCheckboxGroup('deductionsGroup', PRICING.deductions, appState.selectedDeductions);
+    }
+
+    // ==============================
+    // 7. EVENT LISTENERS
+    // ==============================
+    function bindGlobalEvents() {
+        const elements = ['filingStatus', 'income', 'ssaOnly', 'dependents', 'rentalHouses', 'scheduleCCount', 'kCount'];
+        elements.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateAndRender);
+            if (el && el.type === 'checkbox') el.addEventListener('change', updateAndRender);
+        });
+    }
+
+    // ==============================
+    // 8. INITIALIZATION
+    // ==============================
+    function init() {
+        initCheckboxes();
+        bindGlobalEvents();
+        updateAndRender();
+    }
+    
+    init();
+</script>
+</body>
+</html>
